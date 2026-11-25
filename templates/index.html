@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MEVI Portal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to MEVI Student Management System</p>
+    </div>
+</div>
+
+<!-- Dashboard Cards -->
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1>{{ total_students }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Courses</h3>
+        <h1>{{ total_courses }}</h1>
+    </div>
+
+</div>
+
+<!-- Recently Registered Students -->
+<div class="table-container">
+
+    <h2>Recently Registered Students</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for student in recent_students %}
+
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4" class="empty-message">
+                    No students registered yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
