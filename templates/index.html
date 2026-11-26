@@ -1,208 +1,98 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>MEVI | Management Portal</title>
+{% block title %}Dashboard | MEVI Management Portal{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% block content %}
 
-<body>
+<!-- PAGE HEADING -->
+<section class="page-heading">
+    <div>
+        <h1>Dashboard Overview</h1>
+        <p>Monitor your student records and academic activities.</p>
+    </div>
 
-<div class="app-layout">
+    <a href="{{ url_for('students') }}" class="btn btn-primary">
+        + View Students
+    </a>
+</section>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<!-- STATISTICS -->
+<section class="stats-grid">
 
-        <div class="brand">
-            MEVI<span>.</span>
+    <div class="stat-card">
+        <div class="stat-icon">♙</div>
+        <p>Total Students</p>
+        <h2>{{ total_students }}</h2>
+        <span class="stat-description">Students registered in the portal</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">▤</div>
+        <p>Total Courses</p>
+        <h2>{{ total_courses }}</h2>
+        <span class="stat-description">Courses available in the system</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">◷</div>
+        <p>Recent Registrations</p>
+        <h2>{{ recent_students|length }}</h2>
+        <span class="stat-description">Recently added student records</span>
+    </div>
+
+</section>
+
+<!-- RECENT STUDENTS -->
+<section class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Recent Student Registrations</h3>
+            <p>Latest student records in the system</p>
         </div>
 
-        <p class="nav-label">MAIN MENU</p>
-
-        <a href="{{ url_for('dashboard') }}"
-           class="nav-link active">
-            ▦ &nbsp; Dashboard
+        <a href="{{ url_for('students') }}" class="btn btn-primary">
+            View All Students
         </a>
-
-        <a href="{{ url_for('students') }}"
-           class="nav-link">
-            ♙ &nbsp; Students
-        </a>
-
-        <p class="nav-label">SYSTEM</p>
-
-        <a href="{{ url_for('health') }}"
-           class="nav-link">
-            ◉ &nbsp; System Status
-        </a>
-
-        <div style="margin-top:40px; padding:12px; color:#94a3b8;">
-            <small>MEVI MANAGEMENT PORTAL</small>
-            <p style="margin-top:8px;">Version 1.0.0</p>
-        </div>
-
-    </aside>
-
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- TOPBAR -->
-        <header class="topbar">
-
-            <div>
-                <h2>Dashboard Overview</h2>
-                <p>Welcome to your management workspace.</p>
-            </div>
-
-            <div class="profile">
-                MEVI Admin
-            </div>
-
-        </header>
-
-
-        <!-- PAGE HEADING -->
-        <section class="page-heading">
-
-            <h1>Dashboard</h1>
-
-            <p>
-                Monitor your student records and academic activities.
-            </p>
-
-        </section>
-
-
-        <!-- STATISTICS -->
-        <section class="stats-grid">
-
-            <div class="stat-card">
-
-                <div class="stat-icon">♙</div>
-
-                <p>Total Students</p>
-
-                <h2>{{ total_students }}</h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">▤</div>
-
-                <p>Total Courses</p>
-
-                <h2>{{ total_courses }}</h2>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">◷</div>
-
-                <p>Recent Registrations</p>
-
-                <h2>{{ recent_students|length }}</h2>
-
-            </div>
-
-        </section>
-
-
-        <!-- RECENT STUDENTS -->
-        <section class="panel">
-
-            <div class="panel-header">
-
-                <div>
-                    <h3>Recent Student Registrations</h3>
-                    <p style="color:#64748b; margin-top:6px;">
-                        Latest student records in the system
-                    </p>
-                </div>
-
-                <a href="{{ url_for('students') }}"
-                   class="btn btn-primary">
-                    + Add Student
-                </a>
-
-            </div>
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Student ID</th>
-                            <th>Student Name</th>
-                            <th>Email Address</th>
-                            <th>Course</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-
-                    <tbody>
-
-                        {% for student in recent_students %}
-
-                        <tr>
-
-                            <td>#{{ student.id }}</td>
-
-                            <td>
-                                <strong>{{ student.name }}</strong>
-                            </td>
-
-                            <td>{{ student.email }}</td>
-
-                            <td>{{ student.course }}</td>
-
-                            <td>
-                                <span class="badge">Registered</span>
-                            </td>
-
-                        </tr>
-
-                        {% else %}
-
-                        <tr>
-                            <td colspan="5"
-                                style="text-align:center; padding:35px;">
-                                No student records available.
-                                Start by adding your first student.
-                            </td>
-                        </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-        <!-- FOOTER -->
-        <footer style="text-align:center; color:#94a3b8; padding:20px;">
-            MEVI Management Portal © 2026. All rights reserved.
-        </footer>
-
-    </main>
-
-</div>
-
-</body>
-</html>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email Address</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>#{{ student.id }}</td>
+                    <td><strong>{{ student.name }}</strong></td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>
+                        <span class="badge">Registered</span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center; padding:35px;">
+                        No student records available.
+                        Start by adding your first student.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
