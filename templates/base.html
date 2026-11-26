@@ -1,48 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}MEVI Student Management{% endblock %}</title>
+    <meta name="theme-color" content="#f7f8fc">
 
+    <title>
+        {% block title %}MEVI Student Management Portal{% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body>
 
-    <div class="sidebar">
+    <div class="app-layout">
 
-        <h2>MEVI Portal</h2>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <div class="sidebar-brand">
 
-        <a href="{{ url_for('students') }}">Students</a>
-
-        <a href="{{ url_for('students_api') }}">Student API</a>
-
-    </div>
-
-    <div class="main-content">
-
-        <header>
-            <h2>Student Management System</h2>
-            <span>Administrator</span>
-        </header>
-
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <div class="alert {{ category }}">
-                    {{ message }}
+                <div class="brand-logo">
+                    🎓
                 </div>
-            {% endfor %}
-        {% endwith %}
 
-        {% block content %}
-        {% endblock %}
+                <div class="brand-text">
+                    <h2>MEVI</h2>
+                    <p>Student Portal</p>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a href="{{ url_for('students') }}"
+                   class="nav-link {% if request.endpoint in ['students', 'add_student', 'edit_student'] %}active{% endif %}">
+
+                    <span class="nav-icon">♟</span>
+                    <span>Students</span>
+
+                </a>
+
+
+                <a href="{{ url_for('students_api') }}"
+                   class="nav-link">
+
+                    <span class="nav-icon">{ }</span>
+                    <span>Student API</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">A</div>
+
+                    <div>
+                        <h4>Administrator</h4>
+                        <p>Portal Admin</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <button class="menu-toggle"
+                            id="sidebarToggle"
+                            type="button"
+                            aria-label="Toggle sidebar">
+
+                        ☰
+
+                    </button>
+
+                    <div>
+                        <p class="header-label">MEVI MANAGEMENT</p>
+                        <h3>Student Management Portal</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <div class="header-status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </div>
+
+                    <div class="header-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Flash Messages -->
+            <div class="flash-container">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endwith %}
+
+            </div>
+
+
+            <!-- Page Content -->
+            <section class="page-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
 
     </div>
+
+
+    <!-- Toast Messages -->
+    <div id="toast-region"
+         class="toast-region"
+         aria-live="polite"
+         aria-atomic="true">
+    </div>
+
+
+    <!-- Page-specific JavaScript -->
+    {% block scripts %}
+    {% endblock %}
+
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 
 </body>
+
 </html>
